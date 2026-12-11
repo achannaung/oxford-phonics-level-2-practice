@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Oxford Phonics Level 2 Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&family=Noto+Sans+Myanmar:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#263238; --muted:#68737a; --paper:#fdfdfa; --line:#e7e4da;
+    --a:#e4572e; --e:#14919b; --i:#7c5cbf; --o:#3d9970; --u:#e39a12;
+    --good:#2e9e5b; --bad:#e05252; --star:#f5b301;
+    --radius:22px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Nunito","Noto Sans Myanmar",system-ui,sans-serif;
+    background:
+      radial-gradient(circle, #e9e6da 1.1px, transparent 1.2px) 0 0/26px 26px,
+      var(--paper);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button{font-family:inherit; cursor:pointer; min-height:44px}
+  .wrap{max-width:980px; margin:0 auto; padding:18px 16px 64px}
+  .mm{font-family:"Noto Sans Myanmar","Nunito",sans-serif}
+  h1,h2,h3,.display{font-family:"Baloo 2","Noto Sans Myanmar",sans-serif}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center; padding:14px 4px 4px}
+  .hero .kicker{font-weight:900; letter-spacing:.14em; font-size:.78rem; color:var(--muted); text-transform:uppercase}
+  .hero h1{font-size:clamp(1.9rem,6vw,3rem); line-height:1.08; margin:.25rem 0 .3rem}
+  .hero p{margin:0 auto; max-width:560px; color:var(--muted); font-weight:700; line-height:1.65}
+  .letter-row{display:flex; justify-content:center; gap:8px; flex-wrap:nowrap; margin:22px 0 6px}
+  .big-letter{
+    width:min(74px,16vw); height:min(74px,16vw); border:none; border-radius:20px; color:#fff;
+    font-family:"Baloo 2",sans-serif; font-size:2.6rem; font-weight:800; line-height:1;
+    box-shadow:0 5px 0 rgba(0,0,0,.18); transition:transform .12s;
+  }
+  .big-letter:active{transform:translateY(4px); box-shadow:0 1px 0 rgba(0,0,0,.18)}
+  .big-letter.pulse{animation:pulse .45s ease}
+  @keyframes pulse{40%{transform:scale(1.16) rotate(-3deg)}}
+  .tap-hint{color:var(--muted); font-weight:800; font-size:.92rem}
+  .starbar{
+    display:inline-flex; align-items:center; gap:8px; margin-top:14px;
+    background:#fff; border:2px solid var(--line); border-radius:999px;
+    padding:7px 18px; font-weight:900; font-size:1.05rem;
+  }
+  .starbar .s{color:var(--star); font-size:1.3rem}
+
+  /* ---------- vowel cards ---------- */
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(158px,1fr)); gap:14px; margin:26px 0 8px}
+  .vcard{
+    background:#fff; border:2px solid var(--line); border-radius:var(--radius);
+    padding:18px 14px 16px; text-align:center; position:relative; overflow:hidden;
+  }
+  .vcard::before{content:""; position:absolute; inset:0 0 auto; height:10px; background:var(--c)}
+  .vcard .ltr{font-family:"Baloo 2",sans-serif; font-size:3.4rem; font-weight:800; color:var(--c); line-height:1.05; margin-top:4px}
+  .vcard .ltr small{font-size:1.7rem; opacity:.55}
+  .vcard .ex{font-size:2rem; line-height:1.25}
+  .vcard .exword{font-weight:900; font-size:1.15rem; letter-spacing:.06em}
+  .vcard .exword b{color:var(--c)}
+  .vcard .done-badge{
+    position:absolute; top:16px; right:12px; background:#fff7dd; color:#a87600;
+    border:2px solid #f3dd9a; border-radius:999px; font-weight:900; font-size:.8rem; padding:2px 10px;
+    display:none;
+  }
+  .vcard.has-stars .done-badge{display:block}
+  .btn{
+    border:none; border-radius:999px; padding:12px 22px; font-weight:900; font-size:1rem;
+    background:var(--ink); color:#fff; box-shadow:0 4px 0 rgba(0,0,0,.2); transition:transform .1s;
+  }
+  .btn:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.2)}
+  .btn.color{background:var(--c,#263238)}
+  .btn.ghost{background:#fff; color:var(--ink); border:2px solid var(--line); box-shadow:0 4px 0 var(--line)}
+  .vcard .btn{width:100%; margin-top:12px; border-radius:16px; padding:13px 8px; font-size:.98rem; line-height:1.5}
+  .sound-btn{
+    width:52px; height:52px; border-radius:50%; border:none; color:#fff; font-size:1.35rem;
+    background:var(--c,#263238); box-shadow:0 4px 0 rgba(0,0,0,.2); vertical-align:middle;
+  }
+  .sound-btn:active{transform:translateY(3px); box-shadow:0 1px 0 rgba(0,0,0,.2)}
+
+  /* ---------- panels / worksheet pages ---------- */
+  .panel{
+    background:#fff; border:2px solid var(--line); border-radius:26px;
+    padding:22px 20px; margin:22px 0; position:relative;
+  }
+  .panel h2{margin:0 0 4px; font-size:1.55rem; line-height:1.2}
+  .panel .sub{color:var(--muted); font-weight:700; margin:0 0 16px; line-height:1.6}
+  .page-no{
+    position:absolute; top:-14px; left:20px; background:var(--ink); color:#fff;
+    font-weight:900; font-size:.82rem; border-radius:999px; padding:4px 14px; letter-spacing:.05em;
+  }
+  .panel .star-earned{
+    position:absolute; top:16px; right:18px; font-size:1.7rem; color:#e3e0d2; transition:color .3s, transform .3s;
+  }
+  .panel.earned .star-earned{color:var(--star); transform:scale(1.25) rotate(12deg)}
+
+  /* lesson header */
+  .lesson-head{display:flex; align-items:flex-start; gap:14px; flex-wrap:nowrap; margin:14px 0 4px}
+  .lesson-head>div:nth-child(2){flex:1; min-width:0}
+  .lesson-head .huge{
+    font-family:"Baloo 2",sans-serif; font-size:4.6rem; font-weight:800; line-height:1; color:var(--c);
+  }
+  .lesson-head .huge small{font-size:2.4rem; opacity:.5}
+  .lesson-head h1{margin:0; font-size:clamp(1.6rem,5vw,2.3rem); line-height:1.15}
+  .lesson-head p{margin:2px 0 0; color:var(--muted); font-weight:700}
+  .progress{height:14px; background:#efece0; border-radius:999px; overflow:hidden; margin:16px 0 4px}
+  .progress i{display:block; height:100%; width:0; background:var(--c); border-radius:999px; transition:width .5s ease}
+  .progress-label{font-weight:900; color:var(--muted); font-size:.92rem}
+
+  /* word grid */
+  .words{display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:12px}
+  .word{
+    border:2px solid var(--line); background:var(--paper); border-radius:18px;
+    padding:12px 6px 10px; text-align:center; transition:border-color .15s, transform .1s;
+  }
+  .word:active{transform:scale(.96)}
+  .word .pic{font-size:2.5rem; line-height:1.2}
+  .word .txt{font-family:"Baloo 2",sans-serif; font-size:1.45rem; font-weight:700; letter-spacing:.1em}
+  .word .txt b{color:var(--c)}
+  .word .txt span{border-radius:6px; padding:0 1px; transition:background .15s}
+  .word .txt span.hl{background:#ffe9a8}
+
+  /* games */
+  .prompt-row{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:16px}
+  .prompt-row .q{font-weight:900; font-size:1.12rem}
+  .round-tag{background:#f1eee1; border-radius:999px; padding:4px 14px; font-weight:900; color:var(--muted); font-size:.9rem}
+  .choices{display:flex; gap:12px; flex-wrap:wrap}
+  .choice{
+    flex:1 1 96px; border:3px solid var(--line); background:var(--paper); border-radius:20px;
+    padding:16px 8px; text-align:center; font-family:"Baloo 2",sans-serif;
+    font-size:2.2rem; font-weight:800; line-height:1.15; transition:transform .1s;
+  }
+  .choice .pic{font-size:2.6rem; display:block}
+  .choice .lbl{font-size:1.25rem; letter-spacing:.08em}
+  .choice:active{transform:scale(.96)}
+  .choice.correct{border-color:var(--good); background:#e8f7ee}
+  .choice.wrong{border-color:var(--bad); background:#fdecec; animation:shake .4s}
+  .choice:disabled{opacity:.85; cursor:default}
+  @keyframes shake{20%{transform:translateX(-6px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}}
+  .feedback{min-height:1.7em; font-weight:900; font-size:1.1rem; margin-top:14px}
+  .feedback.good{color:var(--good)} .feedback.try{color:var(--bad)}
+  .big-pic{font-size:4.2rem; text-align:center; line-height:1.2}
+  .blank-word{
+    text-align:center; font-family:"Baloo 2",sans-serif; font-size:3rem; font-weight:800;
+    letter-spacing:.22em; margin:2px 0 16px;
+  }
+  .blank-word .blank{color:var(--c); border-bottom:6px dotted var(--c); padding:0 .1em}
+
+  /* circle game */
+  .circle-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); gap:10px}
+  .circle-cell{
+    height:64px; border-radius:50%; border:3px dashed #d8d3c2; background:var(--paper);
+    font-family:"Baloo 2",sans-serif; font-size:1.9rem; font-weight:800; color:var(--ink);
+    transition:transform .1s;
+  }
+  .circle-cell:active{transform:scale(.93)}
+  .circle-cell.found{border:3px solid var(--c); background:#fff; color:var(--c); box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 6px var(--c)}
+  .circle-cell.miss{animation:shake .4s; border-color:var(--bad)}
+
+  /* tracing */
+  .trace-box{
+    position:relative; height:300px; border:2px dashed #d8d3c2; border-radius:20px;
+    background:repeating-linear-gradient(#fff 0 74px,#f3f0e3 74px 76px); overflow:hidden;
+    touch-action:none;
+  }
+  .trace-guide{
+    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    font-family:"Baloo 2",sans-serif; font-weight:800; font-size:230px; line-height:1;
+    color:transparent; -webkit-text-stroke:3px #ddd6c0; user-select:none; pointer-events:none;
+  }
+  .trace-box canvas{position:absolute; inset:0; width:100%; height:100%}
+  .trace-tools{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; align-items:center}
+
+  /* sentences */
+  .sentence{
+    display:flex; align-items:center; gap:12px; flex-wrap:wrap;
+    border:2px solid var(--line); border-radius:18px; padding:14px 16px; margin-bottom:12px; background:var(--paper);
+  }
+  .sentence .play{
+    flex:0 0 auto; width:50px; height:50px; border-radius:50%; border:none; color:#fff;
+    background:var(--c); font-size:1.2rem; box-shadow:0 4px 0 rgba(0,0,0,.18);
+  }
+  .sentence .play:active{transform:translateY(3px); box-shadow:none}
+  .sentence .line{font-family:"Baloo 2",sans-serif; font-size:clamp(1.35rem,4.6vw,1.8rem); font-weight:700; line-height:1.5}
+  .sentence .w{background:none; border:none; font:inherit; padding:2px 5px; border-radius:8px; min-height:44px}
+  .sentence .w:active{background:#ffe9a8}
+  .sentence .w.reading{background:#ffe9a8}
+  .sentence .w b{color:var(--c)}
+  .sentence .play.playing{background:var(--ink)}
+  .speed-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px}
+  .speed-row .lbl{font-weight:900; color:var(--muted)}
+  .speed-btn{
+    border:3px solid var(--line); background:var(--paper); border-radius:999px;
+    padding:8px 20px; font-weight:900; font-size:1rem; line-height:1.6;
+  }
+  .speed-btn.active{border-color:var(--c); background:#fff; color:var(--c)}
+
+  /* parent guide */
+  .parent-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px}
+  .tip{border:2px solid var(--line); border-radius:18px; padding:16px; background:var(--paper)}
+  .tip h3{margin:0 0 6px; font-size:1.25rem}
+  .tip h3 .ltr{color:var(--c); font-size:1.7rem}
+  .tip p{margin:0; color:#4c565d; font-weight:600; line-height:1.75}
+  ol.plan{margin:6px 0 0; padding-left:1.4em; line-height:2; font-weight:700; color:#4c565d}
+  .warn{
+    background:#fff7dd; border:2px solid #f3dd9a; border-radius:16px; padding:14px 16px;
+    font-weight:700; line-height:1.75; color:#6d5400; margin-top:16px;
+  }
+
+  .hidden{display:none !important}
+  .confetti{position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:50}
+  .confetti i{position:absolute; top:-40px; font-style:normal; animation:fall 1.8s ease-in forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(340deg); opacity:.15}}
+  footer{text-align:center; color:var(--muted); font-weight:700; margin-top:36px; line-height:1.8}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important}
+    html{scroll-behavior:auto}
+  }
+  @media print{
+    .btn,.sound-btn,.sentence .play,.trace-tools{display:none !important}
+    body{background:#fff}
+    .panel{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <main id="homeView">
+    <div class="hero">
+      <div class="kicker">Oxford Phonics · Level 2</div>
+      <h1>Short Vowel Practice</h1>
+      <p class="mm">အိမ်မှာ Noah နဲ့ အတူ တစ်နေ့ ၅ မိနစ် လေ့ကျင့်ဖို့ —<br>အက္ခရာကို နှိပ်ရင် အသံထွက်ကြားရမယ်။</p>
+      <div class="letter-row" id="letterRow"></div>
+      <div class="tap-hint mm">👆 နှိပ်ပြီး နားထောင်ကြည့် — a · e · i · o · u</div>
+      <div><span class="starbar"><span class="s">★</span> <span id="starCount">0</span> stars</span></div>
+    </div>
+
+    <div class="cards" id="vowelCards"></div>
+
+    <!-- mixed sound hunt -->
+    <section class="panel" id="huntPanel">
+      <span class="page-no">GAME</span>
+      <h2>🎧 Sound Hunt</h2>
+      <p class="sub mm">အသံကို နားထောင်ပြီး မှန်တဲ့ အက္ခရာကို နှိပ်ပါ။ Listen and tap the right letter.</p>
+      <div class="prompt-row">
+        <button class="sound-btn" id="huntPlay" style="--c:#263238" aria-label="Play the sound">🔊</button>
+        <span class="q" id="huntQ">Ready?</span>
+        <span class="round-tag" id="huntRound"></span>
+      </div>
+      <div class="choices" id="huntChoices"></div>
+      <div class="feedback" id="huntFeedback"></div>
+      <button class="btn" id="huntStart">▶ Start game</button>
+    </section>
+
+    <!-- parent guide -->
+    <section class="panel">
+      <span class="page-no mm">မိဘအတွက်</span>
+      <h2 class="mm">အသံထွက် လမ်းညွှန်</h2>
+      <p class="sub mm">Level 2 မှာ short vowel ၅ သံ (a e i o u) ကို CVC စကားလုံးတွေနဲ့ လေ့ကျင့်ရပါတယ်။ အသံတစ်ခုချင်းစီကို နှိပ်ပြီး နားထောင်နိုင်ပါတယ်။</p>
+      <div class="parent-grid" id="parentTips"></div>
+      <div class="warn mm">⚠️ အရေးကြီးဆုံး — အက္ခရာနာမည်ကို မဆိုပါနဲ့။ <b>“e”</b> ကို “အီး” လို့ မခေါ်ဘဲ <b>“eh”</b> လို့ အသံထွက်ရပါမယ်။ ဒါမှ h-e-n ကို ပေါင်းဖတ်နိုင်မှာပါ။</div>
+      <h3 class="mm" style="margin:22px 0 4px">🕐 ၅ မိနစ် အစီအစဉ်</h3>
+      <ol class="plan mm">
+        <li>အက္ခရာကြီးကို နှိပ် — အသံကို အတူတူ ၃ ခါ လိုက်ဆို</li>
+        <li>စကားလုံး ၈ လုံးကို တစ်ခုချင်း နှိပ်ပြီး လိုက်ဖတ်</li>
+        <li>Game ၂ ခု ကစား (ဝိုင်းတာ + ပျောက်နေတဲ့အက္ခရာ)</li>
+        <li>လက်နဲ့ အက္ခရာကို ရေးဆွဲ (tracing)</li>
+        <li>ဝါကျ ၄ ကြောင်းကို လက်ညှိုးထောက်ပြီး ဖတ် — ပြီးရင် ကြယ် ⭐</li>
+      </ol>
+    </section>
+
+    <footer class="mm">တစ်နေ့ကို အသံတစ်သံပဲ လေ့ကျင့်ပါ — တိုတိုနဲ့ ပျော်ပျော်ရွှင်ရွှင် လုပ်တာ အကောင်းဆုံးပါ။ 🌈</footer>
+  </main>
+
+  <!-- ================= LESSON ================= -->
+  <main id="lessonView" class="hidden">
+    <button class="btn ghost" id="backBtn">← <span class="mm">ပြန်သွားရန်</span> Back</button>
+    <div class="lesson-head" id="lessonHead"></div>
+    <div class="progress"><i id="progressFill"></i></div>
+    <div class="progress-label" id="progressLabel"></div>
+    <div id="lessonBody"></div>
+    <div style="text-align:center; margin-top:28px">
+      <button class="btn" id="finishBtn">🎉 <span class="mm">ပြီးပြီ!</span> Finish</button>
+    </div>
+  </main>
+
+</div>
+<div class="confetti" id="confetti"></div>
+<script>
+"use strict";
+/* ================= DATA — Oxford Phonics World Level 2: short vowels ================= */
+var VOWELS = {
+  a:{ color:"#e4572e", formants:[700,1700,2600], chant:"a, a, apple",
+      words:[["cat","🐱"],["bat","🦇"],["hat","🎩"],["map","🗺️"],["pan","🍳"],["van","🚐"],["jam","🍓"],["bag","🎒"]],
+      sentences:["The cat is in the van.","Sam has a map and a bag.","A bat and a hat.","The jam is in the pan."],
+      tip:"ပါးစပ်ကို ကျယ်ကျယ်ဖွင့်ပြီး “အဲ” နဲ့ “အာ” ကြားက အသံ။ cat, hat လိုမျိုး။ “အေ” လို့ မဆိုပါနဲ့။" },
+  e:{ color:"#14919b", formants:[550,1850,2600], chant:"e, e, egg",
+      words:[["hen","🐔"],["bed","🛏️"],["egg","🥚"],["pet","🐶"],["red","🔴"],["ten","🔟"],["wet","💧"],["vet","🩺"]],
+      sentences:["The red hen is wet.","My pet hen is in bed.","We go to the vet.","My hen has ten eggs!"],
+      tip:"“အဲ” အသံ တိုတိုလေး။ hen, bed လိုမျိုး။ “အီး” လို့ ရှည်ရှည် မဆိုပါနဲ့။" },
+  i:{ color:"#7c5cbf", formants:[400,2000,2800], chant:"i, i, ink",
+      words:[["pig","🐷"],["fish","🐟"],["sit","🪑"],["big","🐘"],["pin","📌"],["lip","👄"],["zip","🤐"],["milk","🥛"]],
+      sentences:["The pig is big.","I sit and zip my bag.","A fish is in the tin.","The milk is for the pig."],
+      tip:"နှုတ်ခမ်းကို နည်းနည်း ပြုံးပြီး “အစ်” အသံ တိုတို။ pig, sit လိုမျိုး။ “အိုင်” လို့ မဆိုပါနဲ့။" },
+  o:{ color:"#3d9970", formants:[600,900,2400], chant:"o, o, on",
+      words:[["dog","🐶"],["box","📦"],["fox","🦊"],["pot","🍲"],["sock","🧦"],["frog","🐸"],["mop","🧹"],["top","🌀"]],
+      sentences:["The dog is on the box.","A fox has socks.","The frog is on a log.","A pot and a mop."],
+      tip:"နှုတ်ခမ်းကို ဝိုင်းပြီး “အော့” အသံ တိုတို။ dog, box လိုမျိုး။ “အို” လို့ ရှည်ရှည် မဆိုပါနဲ့။" },
+  u:{ color:"#e39a12", formants:[650,1150,2500], chant:"u, u, up",
+      words:[["sun","☀️"],["bus","🚌"],["cup","☕"],["bug","🐛"],["run","🏃"],["duck","🦆"],["nut","🌰"],["mud","🟤"]],
+      sentences:["The sun is up.","A bug is in the cup.","Run to the bus!","The duck is in the mud."],
+      tip:"“အ” အသံ တိုတိုလေး (လည်ချောင်းက ထွက်တဲ့ အသံ)။ sun, bus လိုမျိုး။ “ယူ” လို့ မဆိုပါနဲ့။" }
+};
+var KEYS = ["a","e","i","o","u"];
+var PRAISE = ["Great job! 🎉","Well done! ⭐","Super! 🌈","You did it! 🎈","Excellent! 🏆"];
+var stars = 0;
+var earned = {};           // "a-circle" -> true
+var current = null;        // current vowel key
+
+function $(id){ return document.getElementById(id); }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function pick(a,n){ return shuffle(a).slice(0,n); }
+function praise(){ return PRAISE[Math.floor(Math.random()*PRAISE.length)]; }
+
+/* ================= SOUND =================
+   Letter sounds are SYNTHESIZED (formant synthesis), never TTS —
+   TTS reads "e" as the letter name "ee", which is wrong for phonics.
+   Whole words / sentences use TTS slowly. */
+var AC = null;
+function audio(){
+  if(!AC){ var Ctx = window.AudioContext || window.webkitAudioContext; if(Ctx) AC = new Ctx(); }
+  if(AC && AC.state === "suspended") AC.resume();
+  return AC;
+}
+/* Unlock audio on the very first tap anywhere, so sounds that play a
+   moment later (auto-played prompt, next word of a sentence) are never
+   blocked as "autoplay" by the phone browser. */
+document.addEventListener("pointerdown", function(){
+  var ctx = audio();
+  if(ctx && ctx.state === "suspended") ctx.resume();
+}, true);
+function playVowel(key, dur){
+  var ctx = audio(); if(!ctx) return;
+  dur = dur || 1.05;
+  var t = ctx.currentTime + 0.02;
+  var osc = ctx.createOscillator(); osc.type = "sawtooth";
+  /* Female pitch range (~240Hz), matching the recorded girl's voice —
+     the old 165Hz fundamental sounded like a man's voice. */
+  osc.frequency.setValueAtTime(242, t);
+  osc.frequency.exponentialRampToValueAtTime(216, t + dur);
+  var vib = ctx.createOscillator(); vib.frequency.value = 5;
+  var vibGain = ctx.createGain(); vibGain.gain.value = 2.5;
+  vib.connect(vibGain); vibGain.connect(osc.frequency);
+  var master = ctx.createGain(); master.gain.value = 0;
+  master.gain.linearRampToValueAtTime(0.55, t + 0.09);
+  master.gain.setValueAtTime(0.55, t + dur - 0.28);
+  master.gain.linearRampToValueAtTime(0, t + dur);
+  var lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3200;
+  var gains = [1, 0.55, 0.22];
+  VOWELS[key].formants.forEach(function(f, i){
+    var bp = ctx.createBiquadFilter(); bp.type = "bandpass";
+    bp.frequency.value = f; bp.Q.value = 7;
+    var g = ctx.createGain(); g.gain.value = gains[i] * 2.4;
+    osc.connect(bp); bp.connect(g); g.connect(master);
+  });
+  master.connect(lp); lp.connect(ctx.destination);
+  osc.start(t); vib.start(t); osc.stop(t + dur + 0.05); vib.stop(t + dur + 0.05);
+}
+function playChant(key, el){
+  /* One tap = the sound once. (It used to chant 3 times; AChan asked for 1.) */
+  playVowel(key, 0.95);
+  if(el){ el.classList.remove("pulse"); void el.offsetWidth; el.classList.add("pulse"); }
+}
+function ding(good){
+  var ctx = audio(); if(!ctx) return;
+  var t = ctx.currentTime;
+  var notes = good ? [784, 1047] : [330, 262];
+  notes.forEach(function(f, i){
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = "sine"; o.frequency.value = f;
+    var s = t + i * 0.14;
+    g.gain.setValueAtTime(0, s);
+    g.gain.linearRampToValueAtTime(0.22, s + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.001, s + 0.4);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(s); o.stop(s + 0.45);
+  });
+}
+/* Words and praise are pre-recorded in ONE slow, clear GIRL'S voice
+   (British, assets/audio/f-*.mp3) so every phone sounds the same —
+   device TTS was too fast, inconsistent, and male on AChan's phone.
+   Sentences are read word by word from these same clips (see buildRead).
+   The f- filenames also stop phones replaying the old cached clips.
+   Device TTS remains only as a last-resort fallback, female voice first. */
+var WORD_AUDIO = {};
+("a and bag bat bed big box bug bus cat cup dog duck egg eggs fish for fox frog go has hat hen i in is jam lip log map milk mop mud my nut on pan pet pig pin pot red run sam sit sock socks sun ten the tin to top up van vet we wet zip")
+  .split(" ").forEach(function(w){ WORD_AUDIO[w] = "assets/audio/f-w-" + w + ".mp3"; });
+var PHRASE_AUDIO = {
+  "great job": "assets/audio/f-p-great-job.mp3",
+  "amazing you finished": "assets/audio/f-p-amazing.mp3",
+  "great work today": "assets/audio/f-p-great-work.mp3"
+};
+var voiceAudio = null, audioCleanup = null, playToken = 0;
+var bufferSources = [];
+function stopVoice(){
+  playToken++;   // invalidates any pending play/fallback from before
+  if(audioCleanup){ var c = audioCleanup; audioCleanup = null; c(); }
+  if(voiceAudio){ try{ voiceAudio.pause(); }catch(e){} }
+  bufferSources.forEach(function(s){
+    try{ s.onended = null; s.stop(); }catch(e){}
+  });
+  bufferSources = [];
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+}
+/* Sentence clips are decoded into WebAudio buffers. Playing word after
+   word through fresh <audio> elements gets blocked as "autoplay" on some
+   phones after the first word — which silently dropped to the device's
+   (male) TTS voice. Buffer sources started from the tap's AudioContext
+   are never blocked, so the recorded girl's voice plays every word. */
+var rawCache = {}, bufferCache = {};
+function fetchRaw(src){
+  if(!rawCache[src]){
+    rawCache[src] = fetch(src).then(function(r){
+      if(!r.ok) throw new Error("audio " + r.status);
+      return r.arrayBuffer();
+    });
+    rawCache[src].catch(function(){ delete rawCache[src]; });
+  }
+  return rawCache[src];
+}
+function loadBuffer(src){
+  if(!bufferCache[src]){
+    var ctx = audio();
+    if(!ctx || !window.fetch) return Promise.reject(new Error("no webaudio"));
+    bufferCache[src] = fetchRaw(src).then(function(ab){
+      return ctx.decodeAudioData(ab.slice(0));
+    });
+    bufferCache[src].catch(function(){ delete bufferCache[src]; });
+  }
+  return bufferCache[src];
+}
+/* Device-TTS fallback: if a recorded file cannot play on this phone for
+   any reason (load error, rejected play(), stalled network), the word or
+   sentence is still spoken aloud instead of silence. */
+function speakTTS(text, ttsRate, onDone){
+  /* Girl's voice ONLY: with no known female device voice, stay silent
+     (the highlight still advances) rather than use a male/default one. */
+  if(!("speechSynthesis" in window) || !voice){ if(onDone) onDone(); return; }
+  var u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB"; if(voice) u.voice = voice;
+  u.rate = ttsRate || 0.65; u.pitch = 1.15;   /* keep the fallback girlish too */
+  var done = false;
+  function fin(){ if(!done){ done = true; if(onDone) onDone(); } }
+  u.onend = fin; u.onerror = fin;
+  speechSynthesis.speak(u);
+  /* Some Android voices never fire onend — never leave the UI stuck. */
+  setTimeout(fin, 1500 + text.length * 220 / u.rate);
+}
+/* Trim the ~0.14s of silence padding baked into each clip, so pacing
+   (the pause between words, the playback rate) is fully in our control. */
+var trimCache = {};
+function trimBounds(src, buf){
+  if(trimCache[src]) return trimCache[src];
+  var ch = buf.getChannelData(0), sr = buf.sampleRate, th = 0.012;
+  var first = 0, last = ch.length - 1;
+  while(first < ch.length && Math.abs(ch[first]) < th) first++;
+  while(last > first && Math.abs(ch[last]) < th) last--;
+  if(first >= ch.length){ first = 0; last = ch.length - 1; }
+  var start = Math.max(0, first / sr - 0.03);
+  var end = Math.min(buf.duration, last / sr + 0.04);
+  var t = { start: start, dur: Math.max(0.1, end - start) };
+  trimCache[src] = t;
+  return t;
+}
+/* Play a recorded clip through WebAudio — the same path the READ
+   sentences use, which plays reliably on AChan's phone. The old
+   <audio>-element path silently failed there (autoplay rejection /
+   stall watchdog), and the female-only TTS fallback then stayed
+   silent too, so "Listen and tap" made no sound at all. The element
+   path remains only if fetch/decode itself fails. */
+function playRecorded(src, rate, onDone, fallbackText, fallbackRate){
+  stopVoice();
+  var token = playToken;
+  audioCleanup = onDone || null;
+  loadBuffer(src).then(function(buf){
+    if(token !== playToken) return;
+    var ctx = audio();
+    if(ctx.state === "suspended") ctx.resume();
+    var trim = trimBounds(src, buf);
+    var source = ctx.createBufferSource();
+    source.buffer = buf;
+    source.playbackRate.value = rate || 1;
+    source.connect(ctx.destination);
+    bufferSources.push(source);
+    var settled = false;
+    function done(){
+      if(settled) return; settled = true;
+      if(token === playToken){
+        var c = audioCleanup; audioCleanup = null; if(c) c();
+      }
+    }
+    source.onended = done;
+    setTimeout(done, trim.dur / (rate || 1) * 1000 + 1500);
+    source.start(0, trim.start, trim.dur);
+  }).catch(function(){
+    if(token === playToken) playElement(src, rate, token, onDone, fallbackText, fallbackRate);
+  });
+}
+function playElement(src, rate, token, onDone, fallbackText, fallbackRate){
+  var settled = false, fallbackStarted = false;
+  /* A fresh Audio element per play: reusing one element and swapping its
+     src silently fails to start on some mobile browsers/WebViews. */
+  var el = new Audio();
+  el.preload = "auto";
+  el.src = src;
+  el.defaultPlaybackRate = rate || 1;
+  el.playbackRate = rate || 1;
+  if("preservesPitch" in el) el.preservesPitch = true;
+  voiceAudio = el;
+  audioCleanup = onDone || null;
+  function finish(){
+    if(settled) return; settled = true;
+    if(token === playToken){
+      var c = audioCleanup; audioCleanup = null; if(c) c();
+    }
+  }
+  function fail(){
+    /* Guarded so error + rejected play() + watchdog can't queue the
+       fallback sentence more than once. */
+    if(settled || fallbackStarted || token !== playToken) return;
+    fallbackStarted = true;
+    try{ el.pause(); }catch(e){}
+    if(fallbackText){ speakTTS(fallbackText, fallbackRate, finish); }
+    else finish();
+  }
+  el.onended = finish;
+  el.onerror = fail;
+  el.onstalled = function(){
+    setTimeout(function(){
+      if(token === playToken && el.currentTime === 0 && el.readyState < 3) fail();
+    }, 1200);
+  };
+  /* Watchdog: nothing audible shortly after the tap -> speak it instead. */
+  setTimeout(function(){
+    if(token === playToken && !settled && el.currentTime === 0 && el.readyState < 3) fail();
+  }, 2000);
+  var p = el.play();
+  if(p && p.catch) p.catch(function(){ fail(); });
+  return el;
+}
+var voice = null;
+/* Female voices only for the TTS fallback — picking the first en-GB voice
+   gave a man's voice on AChan's phone. Only a known female voice name is
+   accepted; anything else leaves voice null and the fallback silent. */
+var FEMALE_VOICE = /female|zira|samantha|karen|moira|tessa|fiona|veena|serena|kate|sonia|libby|aria|jenny|emma|amy|joanna|salli|ivy|kendra|kimberly|allison|ava|susan|catherine|heather|hazel|mia|olivia|amelia|isabella|paloma/i;
+function loadVoice(){
+  if(!("speechSynthesis" in window)) return;
+  var vs = speechSynthesis.getVoices();
+  function pick(test){ return vs.filter(test)[0] || null; }
+  voice = pick(function(v){ return /^en[-_]GB/i.test(v.lang) && FEMALE_VOICE.test(v.name); })
+       || pick(function(v){ return /^en/i.test(v.lang) && FEMALE_VOICE.test(v.name); });
+}
+if("speechSynthesis" in window){ loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+function speak(text, rate){
+  var key = String(text).toLowerCase().replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
+  var src = WORD_AUDIO[key] || PHRASE_AUDIO[key];
+  if(src){ playRecorded(src, 1, null, text, (rate || 0.72) * 0.85); return; }
+  stopVoice();
+  speakTTS(text, (rate || 0.72) * 0.85, null);
+}
+
+/* ================= STARS / CONFETTI ================= */
+function award(id){
+  if(earned[id]) return;
+  earned[id] = true; stars++;
+  $("starCount").textContent = stars;
+  confetti();
+  updateProgress();
+  renderCards();
+}
+function confetti(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var box = $("confetti"), icons = ["⭐","🎉","🌈","🎈","✨"];
+  for(var i = 0; i < 26; i++){
+    var s = document.createElement("i");
+    s.textContent = icons[i % icons.length];
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.fontSize = (18 + Math.random() * 22) + "px";
+    s.style.animationDelay = (Math.random() * 0.35) + "s";
+    box.appendChild(s);
+    (function(el){ setTimeout(function(){ el.remove(); }, 2400); })(s);
+  }
+}
+
+/* ================= HOME ================= */
+function renderHome(){
+  var row = $("letterRow"); row.innerHTML = "";
+  KEYS.forEach(function(k){
+    var b = document.createElement("button");
+    b.className = "big-letter"; b.textContent = k;
+    b.style.background = VOWELS[k].color;
+    b.setAttribute("aria-label", "Hear the sound " + k);
+    b.onclick = function(){ playChant(k, b); };
+    row.appendChild(b);
+  });
+  renderCards();
+  var tips = $("parentTips"); tips.innerHTML = "";
+  KEYS.forEach(function(k){
+    var v = VOWELS[k], ex = v.words[0];
+    var d = document.createElement("div");
+    d.className = "tip"; d.style.setProperty("--c", v.color);
+    d.innerHTML = '<h3><span class="ltr">' + k + '</span> ' + ex[1] + ' ' + ex[0] +
+      ' <button class="sound-btn" style="width:44px;height:44px;font-size:1.1rem;float:right" aria-label="Hear ' + k + '">🔊</button></h3>' +
+      '<p class="mm">' + v.tip + '</p>';
+    d.querySelector("button").onclick = function(){ playChant(k); };
+    tips.appendChild(d);
+  });
+}
+function renderCards(){
+  var box = $("vowelCards"); if(!box) return;
+  box.innerHTML = "";
+  KEYS.forEach(function(k){
+    var v = VOWELS[k], ex = v.words[0];
+    var got = Object.keys(earned).filter(function(id){ return id.indexOf(k + "-") === 0; }).length;
+    var d = document.createElement("div");
+    d.className = "vcard" + (got ? " has-stars" : "");
+    d.style.setProperty("--c", v.color);
+    d.innerHTML =
+      '<span class="done-badge">⭐ ' + got + '/4</span>' +
+      '<div class="ltr">' + k + '<small>' + k.toUpperCase() + '</small></div>' +
+      '<div class="ex">' + ex[1] + '</div>' +
+      '<div class="exword">' + ex[0].replace(k, "<b>" + k + "</b>") + '</div>' +
+      '<button class="btn color mm">လေ့ကျင့်မယ် ▶</button>';
+    d.querySelector("button").onclick = function(){ openLesson(k); };
+    box.appendChild(d);
+  });
+}
+
+/* ================= SOUND HUNT (mixed) ================= */
+var hunt = null;
+$("huntStart").onclick = function(){
+  hunt = { round: 0, score: 0, target: null };
+  $("huntStart").textContent = "↻ Play again";
+  huntNext();
+};
+$("huntPlay").onclick = function(){ if(hunt && hunt.target) playVowel(hunt.target); };
+function huntNext(){
+  if(hunt.round >= 5){
+    $("huntQ").textContent = "Finished! Score: " + hunt.score + " / 5";
+    $("huntRound").textContent = "";
+    $("huntChoices").innerHTML = "";
+    $("huntFeedback").textContent = hunt.score >= 4 ? praise() : "Good try! Play again 💪";
+    $("huntFeedback").className = "feedback good";
+    if(hunt.score >= 4) award("hunt-" + Date.now());
+    hunt.target = null;
+    return;
+  }
+  hunt.round++;
+  hunt.target = KEYS[Math.floor(Math.random() * KEYS.length)];
+  $("huntQ").innerHTML = 'Which letter says… <span class="mm">ဘယ်အက္ခရာလဲ?</span>';
+  $("huntRound").textContent = hunt.round + " / 5";
+  $("huntFeedback").textContent = "";
+  var box = $("huntChoices"); box.innerHTML = "";
+  KEYS.forEach(function(k){
+    var b = document.createElement("button");
+    b.className = "choice"; b.textContent = k; b.style.color = VOWELS[k].color;
+    b.onclick = function(){
+      if(k === hunt.target){
+        b.classList.add("correct"); hunt.score++; ding(true);
+        $("huntFeedback").textContent = praise();
+        $("huntFeedback").className = "feedback good";
+        box.querySelectorAll("button").forEach(function(x){ x.disabled = true; });
+        setTimeout(huntNext, 1100);
+      } else {
+        b.classList.add("wrong"); ding(false);
+        $("huntFeedback").textContent = "Try again! 💪";
+        $("huntFeedback").className = "feedback try";
+        setTimeout(function(){ b.classList.remove("wrong"); }, 500);
+      }
+    };
+    box.appendChild(b);
+  });
+  setTimeout(function(){ playVowel(hunt.target); }, 350);
+}
+/* ================= LESSON ================= */
+var ACTIVITIES = ["circle","missing","listen","odd"];
+function openLesson(k){
+  current = k;
+  var v = VOWELS[k];
+  $("homeView").classList.add("hidden");
+  $("lessonView").classList.remove("hidden");
+  $("lessonView").style.setProperty("--c", v.color);
+  window.scrollTo(0,0);
+  var ex = v.words[0];
+  $("lessonHead").innerHTML =
+    '<div class="huge">' + k + '<small>' + k.toUpperCase() + '</small></div>' +
+    '<div><h1>Short “' + k + '” ' + ex[1] + '</h1>' +
+    '<p class="mm">' + v.tip + '</p></div>' +
+    '<button class="sound-btn" id="headSound" aria-label="Hear the sound" style="width:64px;height:64px;font-size:1.6rem">🔊</button>';
+  $("headSound").onclick = function(){ playChant(k); };
+  buildLesson(k);
+  updateProgress();
+}
+function updateProgress(){
+  if(!current) return;
+  var done = ACTIVITIES.filter(function(a){ return earned[current + "-" + a]; }).length;
+  $("progressFill").style.width = (done / ACTIVITIES.length * 100) + "%";
+  $("progressLabel").innerHTML = "⭐ " + done + " / " + ACTIVITIES.length +
+    ' activities · <span class="mm">လေ့ကျင့်ခန်း ပြီးတာ</span>';
+  ACTIVITIES.forEach(function(a){
+    var p = $("panel-" + a);
+    if(p) p.classList.toggle("earned", !!earned[current + "-" + a]);
+  });
+}
+function panel(id, no, title, sub){
+  return '<section class="panel" id="panel-' + id + '">' +
+    '<span class="page-no">' + no + '</span><span class="star-earned">★</span>' +
+    '<h2>' + title + '</h2><p class="sub mm">' + sub + '</p><div id="body-' + id + '"></div></section>';
+}
+function buildLesson(k){
+  var v = VOWELS[k];
+  $("lessonBody").innerHTML =
+    panel("words","1 · WORDS","📖 Words with “" + k + "”","စကားလုံးကို နှိပ်ရင် စကားလုံးတစ်ခုလုံးရဲ့ အသံပဲ ကြားရမယ်။ နားထောင်ပြီး လိုက်ဖတ်ပါ။") +
+    panel("circle","2 · CIRCLE","⭕ Circle the letter “" + k + "”","“" + k + "” အက္ခရာတွေကိုပဲ နှိပ်ပြီး ဝိုင်းပါ။ ၆ လုံး ရှာရမယ်။") +
+    panel("missing","3 · MISSING LETTER","🧩 Missing letter","ပျောက်နေတဲ့ အက္ခရာကို ရွေးပါ။ Which letter is missing?") +
+    panel("listen","4 · LISTEN","🎧 Listen and tap","အသံကို နားထောင်ပြီး မှန်တဲ့ ပုံကို နှိပ်ပါ။") +
+    panel("odd","5 · ODD ONE OUT","🔍 Odd one out","“" + k + "” အသံ မပါတဲ့ စကားလုံးကို ရှာပါ။") +
+    panel("trace","6 · TRACE","✏️ Trace the letter","လက်ညှိုးနဲ့ အက္ခရာပေါ်မှာ ရေးဆွဲပါ။") +
+    panel("read","7 · READ","🐔 Read the sentences","▶ နှိပ်ရင် စကားလုံးတစ်လုံးချင်း နှေးနှေးရှင်းရှင်း ဖတ်ပြမယ် — လင်းလာတဲ့ စကားလုံးကို လက်ညှိုးထောက်ပြီး လိုက်ဖတ်ပါ။ စကားလုံးတစ်ခုချင်းလည်း နှိပ်လို့ရတယ်။");
+  buildWords(k); buildCircle(k); buildMissing(k); buildListen(k);
+  buildOdd(k); buildTrace(k); buildRead(k);
+}
+
+/* --- 1 words --- */
+function buildWords(k){
+  var box = $("body-words");
+  var grid = document.createElement("div"); grid.className = "words";
+  VOWELS[k].words.forEach(function(w){
+    var b = document.createElement("button"); b.className = "word";
+    var letters = w[0].split("").map(function(ch){
+      return ch === k ? "<span><b>" + ch + "</b></span>" : "<span>" + ch + "</span>";
+    }).join("");
+    b.innerHTML = '<div class="pic">' + w[1] + '</div><div class="txt">' + letters + '</div>';
+    b.setAttribute("aria-label", "Hear the word " + w[0]);
+    b.onclick = function(){
+      /* Whole word only — no separate a/e/i/o/u sound before it. */
+      var spans = b.querySelectorAll(".txt span");
+      spans.forEach(function(s){ s.classList.add("hl"); });
+      setTimeout(function(){
+        spans.forEach(function(x){ x.classList.remove("hl"); });
+      }, 800);
+      speak(w[0], 0.68);
+    };
+    grid.appendChild(b);
+  });
+  box.appendChild(grid);
+}
+
+/* --- 2 circle --- */
+function buildCircle(k){
+  var box = $("body-circle");
+  var others = "bcdfghjklmnpqrstvwxz".split("").concat(KEYS.filter(function(x){ return x !== k; }));
+  var cells = shuffle([k,k,k,k,k,k].concat(pick(others,6)));
+  var found = 0;
+  var info = document.createElement("div");
+  info.className = "prompt-row";
+  info.innerHTML = '<span class="q">Find: <b style="color:var(--c)">' + k + '</b></span><span class="round-tag" id="circleCount">0 / 6</span>';
+  box.appendChild(info);
+  var grid = document.createElement("div"); grid.className = "circle-grid";
+  cells.forEach(function(ch){
+    var b = document.createElement("button");
+    b.className = "circle-cell"; b.textContent = ch;
+    b.onclick = function(){
+      if(b.classList.contains("found")) return;
+      if(ch === k){
+        b.classList.add("found"); found++; ding(true); playVowel(k, 0.55);
+        $("circleCount").textContent = found + " / 6";
+        if(found === 6){
+          fb(box, praise()); award(k + "-circle"); speak("Great job!", 0.8);
+        }
+      } else {
+        b.classList.add("miss"); ding(false);
+        setTimeout(function(){ b.classList.remove("miss"); }, 450);
+      }
+    };
+    grid.appendChild(b);
+  });
+  box.appendChild(grid);
+  box.appendChild(feedbackEl());
+}
+function feedbackEl(){ var d = document.createElement("div"); d.className = "feedback"; return d; }
+function fb(box, msg, good){
+  var f = box.querySelector(".feedback");
+  if(f){ f.textContent = msg; f.className = "feedback " + (good === false ? "try" : "good"); }
+}
+
+/* --- generic rounds engine for missing / listen / odd --- */
+function rounds(k, actId, total, makeRound){
+  var state = { round: 0, score: 0 };
+  var box = $("body-" + actId);
+  function next(){
+    box.innerHTML = "";
+    if(state.round >= total){
+      box.innerHTML = '<div class="big-pic">🏆</div><p class="feedback good" style="text-align:center">' +
+        praise() + ' Score: ' + state.score + ' / ' + total + '</p>' +
+        '<div style="text-align:center"><button class="btn color">↻ Play again</button></div>';
+      box.querySelector("button").onclick = function(){ rounds(k, actId, total, makeRound); };
+      award(k + "-" + actId);
+      updateProgress();
+      return;
+    }
+    state.round++;
+    var head = document.createElement("div"); head.className = "prompt-row";
+    head.innerHTML = '<span class="round-tag">' + state.round + ' / ' + total + '</span>' +
+      '<span class="round-tag">⭐ ' + state.score + '</span>';
+    box.appendChild(head);
+    var stage = document.createElement("div"); box.appendChild(stage);
+    var f = feedbackEl(); box.appendChild(f);
+    makeRound(stage, function(correct){
+      if(correct){
+        state.score++; ding(true); fb(box, praise());
+        setTimeout(next, 1150);
+      } else {
+        ding(false); fb(box, "Try again! 💪", false);
+      }
+    });
+  }
+  next();
+}
+function choiceBtn(html, onclick){
+  var b = document.createElement("button");
+  b.className = "choice"; b.innerHTML = html; b.onclick = onclick;
+  return b;
+}
+function markChoices(box, btn, correct){
+  if(correct){
+    btn.classList.add("correct");
+    box.querySelectorAll(".choice").forEach(function(x){ x.disabled = true; });
+  } else {
+    btn.classList.add("wrong");
+    setTimeout(function(){ btn.classList.remove("wrong"); }, 500);
+  }
+}
+
+/* --- 3 missing letter --- */
+function buildMissing(k){
+  var words = pick(VOWELS[k].words.filter(function(w){ return w[0].indexOf(k) > 0; }), 4);
+  var idx = 0;
+  rounds(k, "missing", words.length, function(stage, done){
+    var w = words[idx++ % words.length];
+    var pos = w[0].indexOf(k);
+    var shown = w[0].split("").map(function(ch,i){
+      return i === pos ? '<span class="blank">_</span>' : ch;
+    }).join("");
+    stage.innerHTML = '<div class="big-pic">' + w[1] + '</div><div class="blank-word">' + shown + '</div>';
+    var row = document.createElement("div"); row.className = "choices";
+    var opts = shuffle([k].concat(pick(KEYS.filter(function(x){ return x !== k; }), 2)));
+    opts.forEach(function(o){
+      var b = choiceBtn(o, function(){
+        var ok = o === k;
+        markChoices(stage, b, ok);
+        if(ok){ speak(w[0], 0.68); }
+        done(ok);
+      });
+      b.style.color = VOWELS[o].color;
+      row.appendChild(b);
+    });
+    stage.appendChild(row);
+  });
+}
+
+/* --- 4 listen and tap ---
+   The prompt word must play when the panel is actually on screen.
+   It used to auto-play 400ms after the lesson opened — long before
+   Noah scrolled down to panel 4 — so by the time he got there the
+   sound had already been and gone (or been blocked), and the panel
+   seemed to make no sound at all. Now the first round speaks when
+   the panel scrolls into view; later rounds speak as they start. */
+var listenObserver = null;
+function buildListen(k){
+  var words = pick(VOWELS[k].words, 4);
+  var idx = 0;
+  var currentTarget = null, autoPlayed = true, panelVisible = false;
+  words.forEach(function(w){
+    var src = WORD_AUDIO[w[0]];
+    if(src && window.fetch) loadBuffer(src).catch(function(){});
+  });
+  function autoSpeak(){
+    if(!currentTarget || autoPlayed) return;
+    autoPlayed = true;
+    speak(currentTarget[0], 0.65);
+  }
+  if(listenObserver) listenObserver.disconnect();
+  var panelEl = $("panel-listen");
+  if(panelEl && "IntersectionObserver" in window){
+    listenObserver = new IntersectionObserver(function(entries){
+      panelVisible = entries[0].isIntersecting;
+      if(panelVisible) setTimeout(autoSpeak, 300);
+    }, { threshold: 0.3 });
+    listenObserver.observe(panelEl);
+  } else {
+    panelVisible = true;
+  }
+  rounds(k, "listen", words.length, function(stage, done){
+    var target = words[idx++ % words.length];
+    currentTarget = target;
+    autoPlayed = false;
+    var opts = shuffle([target].concat(pick(VOWELS[k].words.filter(function(w){ return w[0] !== target[0]; }), 2)));
+    var row0 = document.createElement("div"); row0.className = "prompt-row";
+    row0.innerHTML = '<button class="sound-btn" aria-label="Play the word">🔊</button>' +
+      '<span class="q mm">ဘယ်စကားလုံးလဲ? နားထောင်ပြီး နှိပ်ပါ</span>';
+    row0.querySelector("button").onclick = function(){
+      autoPlayed = true;
+      speak(target[0], 0.65);
+    };
+    stage.appendChild(row0);
+    var row = document.createElement("div"); row.className = "choices";
+    opts.forEach(function(w){
+      var b = choiceBtn('<span class="pic">' + w[1] + '</span><span class="lbl">' + w[0] + '</span>', function(){
+        var ok = w[0] === target[0];
+        markChoices(stage, b, ok);
+        /* Always answer with sound: confirm the word when right,
+           replay the prompt when wrong so he can listen again. */
+        setTimeout(function(){ speak(target[0], 0.65); }, ok ? 250 : 500);
+        done(ok);
+      });
+      row.appendChild(b);
+    });
+    stage.appendChild(row);
+    if(panelVisible) setTimeout(autoSpeak, 400);
+  });
+}
+
+/* --- 5 odd one out --- */
+function buildOdd(k){
+  rounds(k, "odd", 3, function(stage, done){
+    var mine = pick(VOWELS[k].words, 2);
+    var otherKey = pick(KEYS.filter(function(x){ return x !== k; }), 1)[0];
+    var odd = pick(VOWELS[otherKey].words, 1)[0];
+    var opts = shuffle(mine.concat([odd]));
+    var row = document.createElement("div"); row.className = "choices";
+    opts.forEach(function(w){
+      var b = choiceBtn('<span class="pic">' + w[1] + '</span><span class="lbl">' + w[0] + '</span>', function(){
+        var ok = w[0] === odd[0];
+        markChoices(stage, b, ok);
+        if(ok) speak(odd[0], 0.68);
+        done(ok);
+      });
+      row.appendChild(b);
+    });
+    stage.appendChild(row);
+  });
+}
+
+/* --- 6 tracing --- */
+function buildTrace(k){
+  var box = $("body-trace");
+  box.innerHTML =
+    '<div class="trace-box" id="traceBox"><div class="trace-guide" id="traceGuide">' + k + '</div>' +
+    '<canvas id="traceCanvas"></canvas></div>' +
+    '<div class="trace-tools">' +
+    '<button class="btn color" id="traceCase">' + k.toUpperCase() + ' / ' + k + '</button>' +
+    '<button class="btn ghost mm" id="traceClear">ဖျက်မယ် Clear</button>' +
+    '<button class="sound-btn" id="traceSound" aria-label="Hear the sound">🔊</button></div>';
+  var canvas = $("traceCanvas"), guide = $("traceGuide"), wrap = $("traceBox");
+  var upper = false;
+  function size(){
+    var r = wrap.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    var old = canvas.width ? canvas.toDataURL() : null;
+    canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+    var ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr); ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.lineWidth = 16; ctx.strokeStyle = VOWELS[k].color;
+    if(old){ var img = new Image(); img.onload = function(){ ctx.drawImage(img, 0, 0, r.width, r.height); }; img.src = old; }
+  }
+  size();
+  var drawing = false, last = null;
+  function pos(e){
+    var r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  canvas.addEventListener("pointerdown", function(e){
+    drawing = true; last = pos(e);
+    canvas.setPointerCapture(e.pointerId);
+    var ctx = canvas.getContext("2d");
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(last.x + 0.1, last.y + 0.1); ctx.stroke();
+    e.preventDefault();
+  });
+  canvas.addEventListener("pointermove", function(e){
+    if(!drawing) return;
+    var p = pos(e), ctx = canvas.getContext("2d");
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    last = p; e.preventDefault();
+  });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    canvas.addEventListener(ev, function(){ drawing = false; });
+  });
+  $("traceClear").onclick = function(){
+    var ctx = canvas.getContext("2d");
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.restore();
+  };
+  $("traceCase").onclick = function(){
+    upper = !upper;
+    guide.textContent = upper ? k.toUpperCase() : k;
+    playVowel(k, 0.8);
+  };
+  $("traceSound").onclick = function(){ playChant(k); };
+}
+
+/* --- 7 sentences ---
+   Sentences are read WORD BY WORD using the exact same recorded clips as
+   the word cards (one British girl's voice throughout), with a
+   real pause between words. The old whole-sentence recordings ran at
+   normal speed even on "Slow" — a 6-word sentence in under 3 seconds —
+   which is far too fast for a 5-year-old to follow and point at. */
+/* Slow vs Normal must be unmistakable, but ONLY the pause may change.
+   An AudioBufferSourceNode's playbackRate shifts pitch with speed
+   (unlike an <audio> element, it has no pitch preservation), so the
+   old Normal rate of 1.3x made the girl's voice sound higher-pitched
+   and Slow's 0.9x made it deeper — AChan heard the pitch change.
+   The voice now always plays at rate 1 (natural pitch, exactly like
+   the word cards); Slow = 900ms pause between words, Normal = words
+   back to back. "The red hen is wet." ≈ 7s on Slow, ≈ 3.5s on Normal. */
+var readSpeed = { gap: 900 };   /* Slow is the default */
+function buildRead(k){
+  var box = $("body-read");
+  /* Warm the cache with this lesson's word clips so ▶ starts at once. */
+  var seen = {};
+  VOWELS[k].sentences.forEach(function(s){
+    s.split(" ").forEach(function(word){
+      var clean = word.replace(/[^A-Za-z]/g, "").toLowerCase();
+      var src = WORD_AUDIO[clean];
+      if(src && !seen[src] && window.fetch){
+        seen[src] = true;
+        loadBuffer(src).catch(function(){});
+      }
+    });
+  });
+  var speedRow = document.createElement("div"); speedRow.className = "speed-row";
+  speedRow.innerHTML = '<span class="lbl mm">အသံအမြန်နှုန်း</span>';
+  [[900, "🐢 <span class='mm'>နှေးနှေး</span> Slow"], [0, "▶ <span class='mm'>ပုံမှန်</span> Normal"]]
+  .forEach(function(opt){
+    var b = document.createElement("button");
+    b.className = "speed-btn" + (readSpeed.gap === opt[0] ? " active" : "");
+    b.innerHTML = opt[1];
+    b.setAttribute("aria-pressed", readSpeed.gap === opt[0] ? "true" : "false");
+    b.onclick = function(){
+      readSpeed = { gap: opt[0] };   /* from the next word, even mid-sentence */
+      speedRow.querySelectorAll(".speed-btn").forEach(function(x){
+        x.classList.remove("active"); x.setAttribute("aria-pressed", "false");
+      });
+      b.classList.add("active"); b.setAttribute("aria-pressed", "true");
+    };
+    speedRow.appendChild(b);
+  });
+  box.appendChild(speedRow);
+
+  VOWELS[k].sentences.forEach(function(s){
+    var row = document.createElement("div"); row.className = "sentence";
+    var play = document.createElement("button");
+    play.className = "play"; play.textContent = "▶";
+    play.setAttribute("aria-label", "Read the sentence slowly, word by word");
+    row.appendChild(play);
+    var line = document.createElement("div"); line.className = "line";
+    var wordBtns = [], cleans = [];
+    s.split(" ").forEach(function(word){
+      var clean = word.replace(/[^A-Za-z]/g, "");
+      cleans.push(clean);
+      var b = document.createElement("button"); b.className = "w";
+      b.innerHTML = word.split("").map(function(ch){
+        return ch.toLowerCase() === k ? "<b>" + ch + "</b>" : ch;
+      }).join("");
+      b.onclick = function(){
+        wordBtns.forEach(function(x){ x.classList.remove("reading"); });
+        b.classList.add("reading");
+        var src = WORD_AUDIO[clean.toLowerCase()];
+        if(src){
+          playRecorded(src, 1, function(){ b.classList.remove("reading"); }, clean, 0.55);
+        } else {
+          speak(clean, 0.6);
+          setTimeout(function(){ b.classList.remove("reading"); }, 900);
+        }
+      };
+      wordBtns.push(b);
+      line.appendChild(b);
+    });
+    row.appendChild(line);
+    box.appendChild(row);
+
+    play.onclick = function(){
+      if(play.classList.contains("playing")){ stopVoice(); return; }
+      stopVoice();                 /* clears anything else that was playing */
+      var token = playToken;       /* stopVoice() bumps this to cancel us */
+      play.classList.add("playing"); play.textContent = "⏸";
+      function clear(){
+        play.classList.remove("playing"); play.textContent = "▶";
+        wordBtns.forEach(function(x){ x.classList.remove("reading"); });
+      }
+      audioCleanup = clear;        /* so stop/back/another tap resets this row */
+      var idx = 0;
+      function step(){
+        if(token !== playToken) return;
+        if(idx >= cleans.length){
+          if(audioCleanup === clear) audioCleanup = null;
+          clear();
+          return;
+        }
+        var i = idx++;
+        wordBtns.forEach(function(x, j){ x.classList.toggle("reading", j === i); });
+        function next(){
+          if(token !== playToken) return;
+          setTimeout(step, idx >= cleans.length ? 300 : readSpeed.gap);
+        }
+        var src = WORD_AUDIO[cleans[i].toLowerCase()];
+        if(!src){ speakTTS(cleans[i], 0.55, next); return; }
+        /* WebAudio buffer playback (see loadBuffer): never autoplay-blocked,
+           so every word stays in the recorded girl's voice. Only if the
+           clip truly cannot load does the female TTS fallback speak. */
+        loadBuffer(src).then(function(buf){
+          if(token !== playToken) return;
+          var ctx = audio();
+          if(ctx.state === "suspended") ctx.resume();
+          var trim = trimBounds(src, buf);
+          var source = ctx.createBufferSource();
+          source.buffer = buf;
+          source.playbackRate.value = 1;   /* natural pitch — never speed-shift the voice */
+          source.connect(ctx.destination);
+          bufferSources.push(source);
+          var settled = false;
+          function done(){
+            if(settled) return; settled = true;
+            next();
+          }
+          source.onended = done;
+          /* Watchdog: never stall the sentence if onended is lost. */
+          setTimeout(done, trim.dur * 1000 + 1500);
+          source.start(0, trim.start, trim.dur);
+        }).catch(function(){
+          if(token === playToken) speakTTS(cleans[i], 0.55, next);
+        });
+      }
+      step();
+    };
+  });
+}
+
+/* ================= NAV ================= */
+$("backBtn").onclick = function(){
+  stopVoice();
+  $("lessonView").classList.add("hidden");
+  $("homeView").classList.remove("hidden");
+  current = null;
+  renderCards();
+  window.scrollTo(0,0);
+};
+$("finishBtn").onclick = function(){
+  var done = ACTIVITIES.filter(function(a){ return earned[current + "-" + a]; }).length;
+  confetti(); ding(true);
+  speak(done === ACTIVITIES.length ? "Amazing! You finished!" : "Great work today!", 0.8);
+  setTimeout(function(){ $("backBtn").click(); }, 1400);
+};
+
+renderHome();
+</script>
+</body>
+</html>
